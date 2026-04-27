@@ -14,7 +14,13 @@ endif()
 find_package(QT NAMES Qt6 REQUIRED COMPONENTS Gui)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Gui)
 
-add_library(cpp-steam-tools SHARED
+if(APPLE)
+        set(CPP_STEAM_TOOLS_LIBRARY_TYPE STATIC)
+else()
+        set(CPP_STEAM_TOOLS_LIBRARY_TYPE SHARED)
+endif()
+
+add_library(cpp-steam-tools ${CPP_STEAM_TOOLS_LIBRARY_TYPE}
         include/cpp-steam-tools_global.h
         src/steamtools.cpp
         include/steamtools.h
